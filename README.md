@@ -44,13 +44,14 @@ The enquiry form uses **Netlify Forms** (form name: `inquiry`). Submissions appe
 The repository is ready to deploy. `netlify.toml` sets the publish directory to `.` — there is no build step or Node dependency.
 
 1. Push the folder to a Git repository (GitHub/GitLab/Bitbucket) and import it in Netlify, or drag the folder into Netlify Drop.
-2. After the first deploy, open **Forms → inquiry** in the Netlify dashboard. Form detection should be automatic.
-3. Add a **Form notification** to `fpmont2026@gmail.com`, so new enquiries arrive by e-mail as well as in the Netlify dashboard.
-4. Set your custom domain in **Domain management**; Netlify provisions HTTPS automatically.
-5. Test the form from a Netlify **Deploy Preview** or the live site. Local `python3 -m http.server` cannot process Netlify Forms, so a local submission will show the error state.
-6. Delete old form submissions from the Netlify dashboard after they have been handled and at least within 12 months, as stated in the privacy notice.
-7. Once the domain is known, update the Open Graph image to an absolute URL in `index.html`, add a canonical URL, and create `sitemap.xml` if desired. The current `og:image` is relative.
-8. If you add analytics, another map provider, or external scripts, update the CSP in `netlify.toml` accordingly. The CSP currently allows only self-hosted scripts/Leaflet, Esri map images, and Netlify form posts.
+2. Open **Forms** in the Netlify dashboard. If Netlify shows **Enable form detection**, select it, then trigger a new deploy (**Deploys → Trigger deploy → Deploy site**). Form detection only applies to deploys made after it is enabled; the existing deploy is not scanned retroactively.
+3. Confirm that the **inquiry** form now appears under **Forms**. If it does not, the form was not detected and submissions will return `404` — check the deploy log and the form markup.
+4. Add a **Form notification** to `fpmont2026@gmail.com`, so new enquiries arrive by e-mail as well as in the Netlify dashboard.
+5. Set your custom domain in **Domain management**; Netlify provisions HTTPS automatically.
+6. Test the form from a Netlify **Deploy Preview** or the live site. Local `python3 -m http.server` cannot process Netlify Forms, so a local submission will show the error state.
+7. Delete old form submissions from the Netlify dashboard after they have been handled and at least within 12 months, as stated in the privacy notice.
+8. Once the domain is known, update the Open Graph image to an absolute URL in `index.html`, add a canonical URL, and create `sitemap.xml` if desired. The current `og:image` is relative.
+9. If you add analytics, another map provider, or external scripts, update the CSP in `netlify.toml` accordingly. The CSP currently allows only self-hosted scripts/Leaflet, Esri map images, and Netlify form posts.
 
 The free Netlify plan has monthly form-submission limits; check the current Netlify pricing for your expected volume.
 
