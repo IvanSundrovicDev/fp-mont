@@ -23,7 +23,7 @@ Then open <http://127.0.0.1:4173/>.
   - All copy lives in `assets/js/i18n.js`.
 - **Sections:** hero, about, services, project gallery with filters and lightbox, review, process, CTA band, contact form, map, footer.
 - **Motion:** scroll reveals, hover states, sticky header, scroll progress, marquee, lightbox transitions and reduced-motion support.
-- **Logo:** the decorative corner accent line was removed. The edited logo is in `assets/img/logo.webp`; the tighter header emblem is `assets/img/logo-icon.webp`.
+- **Logo:** the decorative corner accent line was removed and the logo background is transparent. The full wordmark is `assets/img/logo.webp`; the tighter header emblem is `assets/img/logo-icon.webp`.
 - **Photos:** the user-supplied site photos were rotated, resized and converted to WebP. The gallery uses 900 px versions for the grid and 1600 px versions for the lightbox.
 - **Interactive map:** Leaflet with the Esri *World Dark Gray Base* tile layer, styled to match the brand. A static map image remains as a fallback while tiles load.
 - **Phone:** `091 907 0195` is linked on the contact section, mobile menu, footer and map popup, with `tel:+385919070195`.

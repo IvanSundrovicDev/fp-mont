@@ -2235,7 +2235,6 @@ body.menu-open .site-header {
   width: 246px;
   height: auto;
   margin-left: -10px;
-  mix-blend-mode: screen;
 }
 .footer-brand > p {
   max-width: 260px;
@@ -3158,7 +3157,6 @@ body.menu-open .site-header {
 .legal-footer-brand img {
   width: 200px;
   margin-left: -8px;
-  mix-blend-mode: screen;
 }
 .legal-footer-brand p {
   margin-top: 12px;
