@@ -2194,8 +2194,8 @@ body.menu-open .site-header {
   color: #6e6a63;
 }
 .form-status {
-  min-height: 18px;
-  margin-top: 9px;
+  min-height: 0;
+  margin-top: 14px;
   text-align: center;
   font-size: 11px;
   line-height: 1.5;
