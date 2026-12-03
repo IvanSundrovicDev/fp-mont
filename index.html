@@ -628,6 +628,7 @@
 
           <form class="inquiry-form" id="inquiryForm" name="inquiry" action="/hvala.html" method="POST" data-netlify="true" netlify-honeypot="company">
             <input type="hidden" name="form-name" value="inquiry">
+            <input type="hidden" name="subject" value="Novi upit s web stranice FP MONT">
             <div class="form-head">
               <span class="form-index">FP / 01</span>
               <h3 data-i18n="form.title">Pošaljite upit</h3>
@@ -635,38 +636,38 @@
             </div>
 
             <div class="form-fields">
-              <label class="field">
-                <span data-i18n="form.name">Ime i prezime</span>
-                <input type="text" name="name" required autocomplete="name" data-i18n-placeholder="form.namePh" placeholder="Vaše ime">
-              </label>
-              <label class="field">
-                <span data-i18n="form.contact">Telefon ili e-mail</span>
-                <input type="text" name="contact" required autocomplete="email" data-i18n-placeholder="form.contactPh" placeholder="Kako da vas kontaktiramo?">
-              </label>
-              <label class="field field-full">
-                <span data-i18n="form.service">Usluga</span>
+              <div class="field">
+                <label for="fieldName" data-i18n="form.name">Ime i prezime</label>
+                <input id="fieldName" type="text" name="ime" required autocomplete="name" data-i18n-placeholder="form.namePh" placeholder="Vaše ime">
+              </div>
+              <div class="field">
+                <label for="fieldContact" data-i18n="form.contact">Telefon ili e-mail</label>
+                <input id="fieldContact" type="text" name="kontakt" required autocomplete="email" data-i18n-placeholder="form.contactPh" placeholder="Kako da vas kontaktiramo?">
+              </div>
+              <div class="field field-full">
+                <label for="serviceSelect" data-i18n="form.service">Usluga</label>
                 <span class="select-wrap">
-                  <select name="service" id="serviceSelect" required>
+                  <select name="usluga" id="serviceSelect" required>
                     <option value="" selected disabled data-i18n="form.serviceChoose">Odaberite uslugu</option>
-                    <option value="roofs" data-i18n="s1.title">Krovopokrivački radovi</option>
-                    <option value="sheet" data-i18n="s2.title">Građevinska limarija</option>
-                    <option value="metal" data-i18n="s3.title">Metalni i ravni krovovi</option>
-                    <option value="insulation" data-i18n="s4.title">Toplinska izolacija</option>
-                    <option value="windows" data-i18n="s5.title">Krovni prozori i detalji</option>
-                    <option value="repair" data-i18n="s6.title">Sanacije i održavanje</option>
-                    <option value="other" data-i18n="form.serviceOther">Drugo / trebam savjet</option>
+                    <option value="Krovopokrivački radovi" data-service="roofs" data-i18n="s1.title">Krovopokrivački radovi</option>
+                    <option value="Građevinska limarija" data-service="sheet" data-i18n="s2.title">Građevinska limarija</option>
+                    <option value="Metalni i ravni krovovi" data-service="metal" data-i18n="s3.title">Metalni i ravni krovovi</option>
+                    <option value="Toplinska izolacija" data-service="insulation" data-i18n="s4.title">Toplinska izolacija</option>
+                    <option value="Krovni prozori i detalji" data-service="windows" data-i18n="s5.title">Krovni prozori i detalji</option>
+                    <option value="Sanacije i održavanje" data-service="repair" data-i18n="s6.title">Sanacije i održavanje</option>
+                    <option value="Drugo / trebam savjet" data-service="other" data-i18n="form.serviceOther">Drugo / trebam savjet</option>
                   </select>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
-              </label>
-              <label class="field field-full">
-                <span data-i18n="form.message">Poruka</span>
-                <textarea name="message" rows="4" required data-i18n-placeholder="form.messagePh" placeholder="Lokacija, kvadratura, stanje krova..."></textarea>
-              </label>
+              </div>
+              <div class="field field-full">
+                <label for="fieldMessage" data-i18n="form.message">Poruka</label>
+                <textarea id="fieldMessage" name="poruka" rows="4" required data-i18n-placeholder="form.messagePh" placeholder="Lokacija, kvadratura, stanje krova..."></textarea>
+              </div>
             </div>
 
             <label class="consent">
-              <input type="checkbox" name="privacyAck" required>
+              <input type="checkbox" name="privatnost" required>
               <span class="consent-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
               <span data-i18n="form.consent">Pročitao/la sam Obavijest o privatnosti. Podaci se koriste isključivo za odgovor na upit.</span>
             </label>

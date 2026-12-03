@@ -390,7 +390,8 @@
   $$('.service-card[data-service]').forEach((card) => {
     card.addEventListener('click', () => {
       if (!serviceSelect) return;
-      serviceSelect.value = card.dataset.service;
+      const option = serviceSelect.querySelector(`option[data-service="${card.dataset.service}"]`);
+      if (option) serviceSelect.value = option.value;
       serviceSelect.classList.remove('is-invalid');
       serviceSelect.removeAttribute('aria-invalid');
     });
@@ -561,10 +562,10 @@
   const form = $('#inquiryForm');
 
   if (form) {
-    const nameField = form.querySelector('[name="name"]');
-    const contactField = form.querySelector('[name="contact"]');
-    const messageField = form.querySelector('[name="message"]');
-    const consentField = form.querySelector('[name="privacyAck"]');
+    const nameField = form.querySelector('[name="ime"]');
+    const contactField = form.querySelector('[name="kontakt"]');
+    const messageField = form.querySelector('[name="poruka"]');
+    const consentField = form.querySelector('[name="privatnost"]');
     const consentWrap = $('.consent', form);
     const status = $('#formStatus');
     const honeypot = form.querySelector('[name="company"]');
@@ -578,6 +579,13 @@
       if (!status) return;
       status.textContent = message;
       status.classList.toggle('is-error', isError);
+    };
+
+    const isValidContact = (value) => {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+      const phonePattern = /^\+?[0-9][0-9\s()./-]{5,19}$/;
+      const digits = value.replace(/\D/g, '');
+      return emailPattern.test(value) || (phonePattern.test(value) && digits.length >= 6 && digits.length <= 15);
     };
 
     const clearInvalid = (element) => {
@@ -636,6 +644,17 @@
         if (typeof firstInvalid.focus === 'function') firstInvalid.focus({ preventScroll: false });
         return;
       }
+
+      if (contactField && !isValidContact(contactField.value.trim())) {
+        markInvalid(contactField);
+        setStatus(text('form.contactError'), true);
+        contactField.focus({ preventScroll: false });
+        return;
+      }
+
+      if (nameField) nameField.value = nameField.value.trim();
+      if (contactField) contactField.value = contactField.value.trim();
+      if (messageField) messageField.value = messageField.value.trim();
 
       const formData = new FormData(form);
 
