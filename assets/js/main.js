@@ -181,10 +181,33 @@
 
   const header = $('#siteHeader');
   const progress = $('#scrollProgress');
+  const backToTop = $('.back-to-top');
+  const BACK_TO_TOP_IDLE = 1200;
+  const BACK_TO_TOP_COOLDOWN = 1400;
+  let backToTopTimer = null;
+  let backToTopCooldownUntil = 0;
   const navSections = ['about', 'services', 'work', 'process', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const navLinks = $$('[data-nav]');
+
+  const hideBackToTop = () => {
+    if (!backToTop) return;
+    if (backToTop.matches(':hover') || backToTop.matches(':focus')) return;
+    backToTop.classList.remove('is-visible');
+  };
+
+  const scheduleBackToTopHide = (delay = BACK_TO_TOP_IDLE) => {
+    if (!backToTop) return;
+    window.clearTimeout(backToTopTimer);
+    backToTopTimer = window.setTimeout(hideBackToTop, delay);
+  };
+
+  const revealBackToTop = () => {
+    if (!backToTop) return;
+    backToTop.classList.add('is-visible');
+    scheduleBackToTopHide();
+  };
 
   const updateActiveNav = () => {
     const y = window.scrollY;
@@ -207,6 +230,15 @@
     const y = window.scrollY;
     if (header) header.classList.toggle('is-scrolled', y > 28);
 
+    if (backToTop) {
+      if (y > 240 && Date.now() >= backToTopCooldownUntil) {
+        revealBackToTop();
+      } else {
+        window.clearTimeout(backToTopTimer);
+        backToTop.classList.remove('is-visible');
+      }
+    }
+
     if (progress) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = max > 0 ? `${Math.min(100, (y / max) * 100)}%` : '0%';
@@ -224,6 +256,28 @@
   }, { passive: true });
 
   onScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener('mouseenter', () => {
+      window.clearTimeout(backToTopTimer);
+      backToTop.classList.add('is-visible');
+    });
+    backToTop.addEventListener('mouseleave', () => {
+      if (window.scrollY > 240) scheduleBackToTopHide(500);
+    });
+    backToTop.addEventListener('focus', () => {
+      window.clearTimeout(backToTopTimer);
+      backToTop.classList.add('is-visible');
+    });
+    backToTop.addEventListener('blur', () => {
+      if (window.scrollY > 240) scheduleBackToTopHide(500);
+    });
+    backToTop.addEventListener('click', () => {
+      backToTopCooldownUntil = Date.now() + BACK_TO_TOP_COOLDOWN;
+      window.clearTimeout(backToTopTimer);
+      backToTop.classList.remove('is-visible');
+    });
+  }
 
   /* =========================================================
      Mobile menu
