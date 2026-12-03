@@ -565,7 +565,7 @@
     const nameField = form.querySelector('[name="ime"]');
     const contactField = form.querySelector('[name="kontakt"]');
     const messageField = form.querySelector('[name="poruka"]');
-    const consentField = form.querySelector('[name="privatnost"]');
+    const consentField = form.querySelector('#privacyAck');
     const consentWrap = $('.consent', form);
     const status = $('#formStatus');
     const honeypot = form.querySelector('[name="company"]');
