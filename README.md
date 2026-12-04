@@ -27,7 +27,7 @@ Then open <http://127.0.0.1:4173/>.
 - **Photos:** the user-supplied site photos were rotated, resized and converted to WebP. The gallery uses 900 px versions for the grid and 1600 px versions for the lightbox.
 - **Interactive map:** Leaflet with the Esri *World Dark Gray Base* tile layer, styled to match the brand. A static map image remains as a fallback while tiles load.
 - **Phone:** `091 907 0195` is linked on the contact section, mobile menu, footer and map popup, with `tel:+385919070195`.
-- **Accessibility / SEO:** semantic landmarks, keyboard-operable gallery, translated alt text and ARIA labels, reduced-motion handling, `RoofingContractor` JSON-LD, Open Graph image.
+- **Accessibility / SEO:** semantic landmarks, keyboard-operable gallery, translated alt text and ARIA labels, reduced-motion handling, local `RoofingContractor` JSON-LD, service-area section, canonical/Open Graph URLs and `sitemap.xml`.
   - Lighthouse (Chrome, desktop): **Accessibility 100 / SEO 100**. The third-party Esri map tiles are standard 256 px raster images, so high-DPI screens may show a Lighthouse note about tile resolution.
 
 ## Contact details
@@ -50,10 +50,21 @@ The repository is ready to deploy. `netlify.toml` sets the publish directory to 
 5. Set your custom domain in **Domain management**; Netlify provisions HTTPS automatically.
 6. Test the form from a Netlify **Deploy Preview** or the live site. Local `python3 -m http.server` cannot process Netlify Forms, so a local submission will show the error state.
 7. Delete old form submissions from the Netlify dashboard after they have been handled and at least within 12 months, as stated in the privacy notice.
-8. Once the domain is known, update the Open Graph image to an absolute URL in `index.html`, add a canonical URL, and create `sitemap.xml` if desired. The current `og:image` is relative.
+8. The production URL is currently `https://fp-mont.netlify.app/`. `index.html` includes an absolute canonical URL, Open Graph URL/image and `sitemap.xml`; update these if you connect a custom domain (`fp-mont.hr`, etc.).
 9. If you add analytics, another map provider, or external scripts, update the CSP in `netlify.toml` accordingly. The CSP currently allows only self-hosted scripts/Leaflet, Esri map images, and Netlify form posts.
 
 The free Netlify plan has monthly form-submission limits; check the current Netlify pricing for your expected volume.
+
+## Local SEO checklist
+
+The site is optimised for searches such as “krovopokrivački radovi Donji Miholjac”, “limarija Osijek”, “sanacija krova Valpovo” and “krovni prozori Našice”:
+
+- `index.html` contains a local `RoofingContractor` JSON-LD graph with the address, phone, geo coordinates, service areas, all six main services plus façade/painting/finishing, and the Trebam.hr profile.
+- A visible **Područje rada** section covers Donji Miholjac, Osijek, Valpovo and Našice, plus nearby places (Belišće, Slatina, Bizovac, Koška, Feričanci).
+- `sitemap.xml` is referenced from `robots.txt`. Submit it in **Google Search Console** and **Bing Webmaster Tools** after the site is live.
+- If the domain changes, update the canonical URL, `og:url`, `og:image`, JSON-LD URLs, `sitemap.xml` and the `Sitemap:` line in `robots.txt`.
+- For local-pack visibility, create/claim a **Google Business Profile** for “FP-MONT j.d.o.o.” with the category **Roofing contractor**, the same NAP (name, address, phone), service areas Donji Miholjac, Osijek, Valpovo and Našice, all six services, opening hours and real project photos. Ask satisfied clients for Google reviews.
+- Keep the company name, address and phone identical on the website, Google Business Profile, Trebam.hr, Facebook/Instagram and any other directory.
 
 ## Files
 
@@ -64,6 +75,7 @@ hvala.html         # form success page (Netlify Forms fallback)
 404.html           # custom Netlify 404 page
 netlify.toml       # publish dir, redirects, security headers and CSP
 robots.txt
+sitemap.xml
 site.webmanifest
 assets/
   css/style.css

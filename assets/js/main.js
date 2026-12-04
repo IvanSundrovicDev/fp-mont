@@ -186,7 +186,7 @@
   const BACK_TO_TOP_COOLDOWN = 1400;
   let backToTopTimer = null;
   let backToTopCooldownUntil = 0;
-  const navSections = ['about', 'services', 'work', 'process', 'contact']
+  const navSections = ['about', 'services', 'areas', 'work', 'process', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const navLinks = $$('[data-nav]');
