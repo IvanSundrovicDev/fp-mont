@@ -150,6 +150,12 @@
                   <td>Kratkoročno, u pravilu do 30 dana, osim ako je potrebno dulje za sigurnosni incident.</td>
                 </tr>
                 <tr>
+                  <td>Zaštita obrasca od spama (reCAPTCHA)</td>
+                  <td>IP adresa, podaci o pregledniku i uređaju te tehnički podaci interakcije s Googleovom reCAPTCHA provjerom.</td>
+                  <td>Čl. 6(1)(f) GDPR — legitimni interes za sprječavanje automatizirane zlouporabe obrasca.</td>
+                  <td>Google ih obrađuje prema svojim pravilima; mi ne pohranjujemo te podatke.</td>
+                </tr>
+                <tr>
                   <td>Prikaz lokacije na karti</td>
                   <td>IP adresa i osnovni tehnički podaci koji se šalju pružatelju kartografskih pločica.</td>
                   <td>Čl. 6(1)(f) GDPR — legitimni interes za prikaz lokacije poslovnog prostora.</td>
@@ -164,6 +170,14 @@
             pritom može zabilježiti IP adresu i osnovne tehničke metapodatke obrasca. Ako je
             uključena obavijest o novom upitu, Netlify šalje obavijest na našu Gmail adresu. Pristup
             podacima imaju samo ovlaštene osobe.
+          </p>
+          <p>
+            Prije slanja obrasca provjeravamo da ga ne šalje automatizirani bot pomoću usluge
+            <strong>Google reCAPTCHA v2</strong>. Google pritom prima IP adresu, podatke o
+            pregledniku i uređaju te tehničke podatke o interakciji s provjerom. Provjera je nužna
+            za sigurnost obrasca i sprječavanje zlouporabe te se ne koristi za oglašavanje ili
+            analitiku. Više informacija potražite u
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleovim pravilima privatnosti</a>.
           </p>
           <p>
             Molimo da nam ne šaljete posebne kategorije osobnih podataka (npr. podatke o zdravlju,
@@ -196,12 +210,13 @@
           <ul>
             <li><strong>Netlify, Inc.</strong> — pružatelju hostinga i usluge Netlify Forms, koja zaprima i pohranjuje obrasce. Netlify koristi vlastite podizvođače, uključujući AWS, prema svojim pravilima i ugovoru o obradi podataka.</li>
             <li><strong>Googleu (Gmail)</strong> — našem pružatelju e-mail usluge, jer se izravni upiti i obavijesti o novim obrascima šalju na našu Gmail adresu. Google Ireland Limited / Google LLC obrađuje podatke prema svojim uvjetima i pravilima privatnosti.</li>
+            <li><strong>Googleu (reCAPTCHA)</strong> — pružatelju sigurnosne provjere obrasca. Google prima IP adresu i tehničke podatke preglednika i uređaja kako bi procijenio je li pošiljatelj automatizirani bot. Google Ireland Limited / Google LLC obrađuje podatke prema svojim uvjetima i pravilima privatnosti.</li>
             <li><strong>Esriju</strong> — pružatelju kartografskih pločica za prikaz karte. Prilikom učitavanja karte Esri prima vašu IP adresu i osnovne tehničke podatke.</li>
             <li><strong>Knjigovođi, pravnom savjetniku i IT podršci</strong> — kada je to potrebno za vođenje poslovanja ili zaštitu pravnih zahtjeva, uz obvezu čuvanja povjerljivosti.</li>
             <li><strong>Nadležnim tijelima</strong> — kada nas na to obvezuje zakon ili pravomoćna odluka.</li>
           </ul>
           <p>
-            Netlify, Google i Esri sudjeluju u <strong>EU-US Data Privacy Frameworku</strong>, što
+            Netlify, Google (Gmail i reCAPTCHA) i Esri sudjeluju u <strong>EU-US Data Privacy Frameworku</strong>, što
             omogućuje prijenos podataka u Sjedinjene Američke Države uz odgovarajuće zaštitne mjere.
             Ako je primjenjivo, prijenosi se temelje i na standardnim ugovornim klauzulama. Poveznice
             na Google Maps i Trebam.hr otvaraju vanjske stranice tek kada na njih kliknete; tada se
@@ -258,7 +273,8 @@
           <p>
             Web stranica ne koristi kolačiće za analitiku, oglašavanje ni praćenje korisnika. Ne
             koristimo Google Analytics ni slične alate. Za pamćenje odabranog jezika koristimo
-            lokalnu pohranu preglednika:
+            lokalnu pohranu preglednika, a na obrascu se može postaviti nužni sigurnosni kolačić
+            Google reCAPTCHA:
           </p>
           <div class="legal-table-wrap">
             <table class="legal-table" id="table-storage">
@@ -277,6 +293,12 @@
                   <td>Pamćenje odabranog jezika (HR / EN / DE).</td>
                   <td>Do brisanja podataka preglednika.</td>
                 </tr>
+                <tr>
+                  <td>_GRECAPTCHA</td>
+                  <td>Kolačić (Google)</td>
+                  <td>Sigurnosna provjera obrasca i sprječavanje automatizirane zlouporabe (reCAPTCHA).</td>
+                  <td>Prema Googleovim postavkama, u pravilu do 6 mjeseci.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -285,6 +307,15 @@
             U skladu s člankom 43. stavkom 4. Zakona o elektroničkim komunikacijama (NN 76/22,
             14/24, 45/26) za nju nije potrebna prethodna privola. Ako u budućnosti uvedemo
             neobavezne kolačiće, zatražit ćemo vašu privolu prije njihova postavljanja.
+          </p>
+          <p>
+            Google reCAPTCHA učitava se samo na obrascu i koristi se isključivo za provjeru da
+            obrazac ne šalje automatizirani bot. Google pritom može postaviti kolačić
+            <strong>_GRECAPTCHA</strong> i primiti IP adresu te tehničke podatke preglednika.
+            Provjera je nužna za sigurnost obrasca i temelji se na legitimnom interesu; ne
+            koristi se za oglašavanje. Na tehnologije treće strane ne možemo izravno utjecati;
+            više informacija potražite u
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleovim pravilima privatnosti</a>.
           </p>
           <p>
             Karta se prikazuje pomoću Leafleta i Esrijevih pločica. Kada se karta učita, vaš

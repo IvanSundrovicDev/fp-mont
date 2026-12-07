@@ -37,7 +37,7 @@ Then open <http://127.0.0.1:4173/>.
 - Address: Đanovačka 11, 31540 Donji Miholjac, Croatia
 - OIB: 43703402302 · MBS 030321193
 
-The enquiry form uses **Netlify Forms** (form name: `inquiry`). Submissions appear in the Netlify dashboard; the form falls back to `/hvala.html` when JavaScript is disabled. Netlify stores submissions until deleted; the privacy notice says they are deleted after 12 months or once they become part of contractual/accounting records.
+The enquiry form uses **Netlify Forms** (form name: `inquiry`) with Netlify’s **reCAPTCHA 2** integration. Submissions appear in the Netlify dashboard; the form falls back to `/hvala.html` when JavaScript is disabled. Netlify validates the CAPTCHA server-side, and the privacy notice explains the Google reCAPTCHA processing. Netlify stores submissions until deleted; the privacy notice says they are deleted after 12 months or once they become part of contractual/accounting records.
 
 ## Netlify deployment
 
@@ -51,7 +51,7 @@ The repository is ready to deploy. `netlify.toml` sets the publish directory to 
 6. Test the form from a Netlify **Deploy Preview** or the live site. Local `python3 -m http.server` cannot process Netlify Forms, so a local submission will show the error state.
 7. Delete old form submissions from the Netlify dashboard after they have been handled and at least within 12 months, as stated in the privacy notice.
 8. The production URL is currently `https://fp-mont.netlify.app/`. `index.html` includes an absolute canonical URL, Open Graph URL/image and `sitemap.xml`; update these if you connect a custom domain (`fp-mont.hr`, etc.).
-9. If you add analytics, another map provider, or external scripts, update the CSP in `netlify.toml` accordingly. The CSP currently allows only self-hosted scripts/Leaflet, Esri map images, and Netlify form posts.
+9. If you add analytics, another map provider, or external scripts, update the CSP in `netlify.toml` accordingly. The CSP currently allows self-hosted scripts/Leaflet, Esri map images, Google reCAPTCHA, and Netlify form posts.
 
 The free Netlify plan has monthly form-submission limits; check the current Netlify pricing for your expected volume.
 
@@ -101,7 +101,8 @@ assets/
 - **Colors:** CSS custom properties at the top of `assets/css/style.css` (`--gold`, `--ink`, `--ivory`, …).
 - **Contact details:** update the phone/e-mail in `index.html`, `privacy.html`, `hvala.html`, `404.html`, the JSON-LD block and the Leaflet popup in `assets/js/main.js`.
 - **CSP hash:** if you edit the JSON-LD block in `index.html`, recalculate its SHA-256 hash and replace it in `netlify.toml`; otherwise the CSP may block the structured-data script.
-- **Netlify Forms:** keep `data-netlify="true"`, `name="inquiry"`, the hidden `form-name` input and the `company` honeypot field in `index.html`.
+- **Netlify Forms:** keep `data-netlify="true"`, `data-netlify-recaptcha="true"`, `name="inquiry"`, the hidden `form-name` input, the `company` honeypot field and the empty `data-netlify-recaptcha` placeholder in `index.html`.
+- **reCAPTCHA:** Netlify injects the reCAPTCHA widget at deploy time; no Google keys are needed. If you switch to custom reCAPTCHA keys, set `SITE_RECAPTCHA_KEY` and `SITE_RECAPTCHA_SECRET` in Netlify, keep the form’s `data-netlify-recaptcha="true"` attribute, and make sure the POST body includes `g-recaptcha-response` (the current JavaScript does this).
 
 ## Other static hosts
 
