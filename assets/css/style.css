@@ -2321,6 +2321,32 @@ body.menu-open .site-header {
   transition: color 0.3s ease;
 }
 .form-privacy-link:hover { color: var(--white); }
+.form-captcha {
+  display: flex;
+  justify-content: center;
+  min-height: 78px;
+  margin-top: 18px;
+}
+.form-captcha > div { margin-inline: auto; }
+@media (max-width: 400px) {
+  .form-captcha {
+    transform: scale(0.94);
+    transform-origin: center top;
+    margin-bottom: -5px;
+  }
+}
+@media (max-width: 360px) {
+  .form-captcha {
+    transform: scale(0.88);
+    margin-bottom: -10px;
+  }
+}
+@media (max-width: 340px) {
+  .form-captcha {
+    transform: scale(0.78);
+    margin-bottom: -20px;
+  }
+}
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* =========================================================

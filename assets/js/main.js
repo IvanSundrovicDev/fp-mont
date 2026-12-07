@@ -588,6 +588,26 @@
       return emailPattern.test(value) || (phonePattern.test(value) && digits.length >= 6 && digits.length <= 15);
     };
 
+    const getRecaptchaToken = () => {
+      try {
+        return window.grecaptcha && typeof window.grecaptcha.getResponse === 'function'
+          ? window.grecaptcha.getResponse()
+          : '';
+      } catch (error) {
+        return '';
+      }
+    };
+
+    const resetRecaptcha = () => {
+      try {
+        if (window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
+          window.grecaptcha.reset();
+        }
+      } catch (error) {
+        /* Ignore reCAPTCHA reset errors. */
+      }
+    };
+
     const clearInvalid = (element) => {
       if (!element) return;
       element.classList.remove('is-invalid');
@@ -652,11 +672,20 @@
         return;
       }
 
+      const recaptchaToken = getRecaptchaToken();
+      if (!recaptchaToken) {
+        setStatus(text('form.captchaError'), true);
+        const captcha = $('.form-captcha', form);
+        if (captcha) captcha.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
       if (nameField) nameField.value = nameField.value.trim();
       if (contactField) contactField.value = contactField.value.trim();
       if (messageField) messageField.value = messageField.value.trim();
 
       const formData = new FormData(form);
+      formData.set('g-recaptcha-response', recaptchaToken);
 
       if (submitButton) submitButton.disabled = true;
       setStatus(text('form.sending'));
@@ -665,14 +694,21 @@
         const response = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(formData).toString()
+          body: new URLSearchParams(formData).toString(),
+          redirect: 'manual'
         });
+
+        if (response.type === 'opaqueredirect' || response.status === 0) {
+          throw new Error('Netlify Forms rejected the submission');
+        }
 
         if (!response.ok) throw new Error(`Netlify Forms returned ${response.status}`);
 
         form.reset();
+        resetRecaptcha();
         setStatus(text('form.success'));
       } catch (error) {
+        resetRecaptcha();
         setStatus(text('form.sendError'), true);
       } finally {
         if (submitButton) submitButton.disabled = false;

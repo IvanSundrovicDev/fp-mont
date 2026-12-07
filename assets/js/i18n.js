@@ -167,6 +167,7 @@ window.FPMONT_I18N = {
     'form.sendError': 'Slanje nije uspjelo. Pokušajte ponovno ili nas kontaktirajte na 091 907 0195.',
     'form.error': 'Molimo ispunite obavezna polja.',
     'form.contactError': 'Unesite ispravan broj telefona ili e-mail adresu.',
+    'form.captchaError': 'Molimo dovršite reCAPTCHA provjeru.',
 
     'footer.tagline': 'Krovovi i limarija koji traju.',
     'footer.review': '5,0 · Provjereni izvođač na Trebam.hr',
@@ -363,6 +364,7 @@ window.FPMONT_I18N = {
     'form.sendError': 'Sending failed. Please try again or call us on 091 907 0195.',
     'form.error': 'Please fill in the required fields.',
     'form.contactError': 'Enter a valid phone number or email address.',
+    'form.captchaError': 'Please complete the reCAPTCHA check.',
 
     'footer.tagline': 'Roofing and sheet metal that lasts.',
     'footer.review': '5.0 · Verified contractor on Trebam.hr',
@@ -559,6 +561,7 @@ window.FPMONT_I18N = {
     'form.sendError': 'Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder rufen Sie uns unter 091 907 0195 an.',
     'form.error': 'Bitte füllen Sie die Pflichtfelder aus.',
     'form.contactError': 'Geben Sie eine gültige Telefonnummer oder E-Mail-Adresse ein.',
+    'form.captchaError': 'Bitte schließen Sie die reCAPTCHA-Prüfung ab.',
 
     'footer.tagline': 'Dach und Spenglerei, die halten.',
     'footer.review': '5,0 · Geprüfter Fachbetrieb auf Trebam.hr',

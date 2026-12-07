@@ -869,7 +869,7 @@
             </div>
           </div>
 
-          <form class="inquiry-form" id="inquiryForm" name="inquiry" action="/hvala.html" method="POST" data-netlify="true" netlify-honeypot="company">
+          <form class="inquiry-form" id="inquiryForm" name="inquiry" action="/hvala.html" method="POST" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="company">
             <input type="hidden" name="form-name" value="inquiry">
             <input type="hidden" name="subject" value="Novi upit s web stranice FP MONT">
             <div class="form-head">
@@ -915,6 +915,10 @@
               <span data-i18n="form.consent">Pročitao/la sam Obavijest o privatnosti. Podaci se koriste isključivo za odgovor na upit.</span>
             </label>
             <a class="form-privacy-link" href="privacy.html" hreflang="hr" target="_blank" rel="noopener" data-i18n="form.privacyLink">Pročitajte Obavijest o privatnosti</a>
+
+            <div class="form-captcha">
+              <div data-netlify-recaptcha="true"></div>
+            </div>
 
             <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
