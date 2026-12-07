@@ -47,10 +47,10 @@ The repository is ready to deploy. `netlify.toml` sets the publish directory to 
 2. Open **Forms** in the Netlify dashboard. If Netlify shows **Enable form detection**, select it, then trigger a new deploy (**Deploys → Trigger deploy → Deploy site**). Form detection only applies to deploys made after it is enabled; the existing deploy is not scanned retroactively.
 3. Confirm that the **inquiry** form now appears under **Forms**. If it does not, the form was not detected and submissions will return `404` — check the deploy log and the form markup.
 4. Add a **Form notification** to `fpmont2026@gmail.com`, so new enquiries arrive by e-mail as well as in the Netlify dashboard.
-5. Set your custom domain in **Domain management**; Netlify provisions HTTPS automatically.
+5. The production domain is `https://fp-mont.hr/`; `www.fp-mont.hr` redirects to the apex domain and `fp-mont.netlify.app` 301-redirects to the custom domain. Netlify provisions HTTPS automatically.
 6. Test the form from a Netlify **Deploy Preview** or the live site. Local `python3 -m http.server` cannot process Netlify Forms, so a local submission will show the error state.
 7. Delete old form submissions from the Netlify dashboard after they have been handled and at least within 12 months, as stated in the privacy notice.
-8. The production URL is currently `https://fp-mont.netlify.app/`. `index.html` includes an absolute canonical URL, Open Graph URL/image and `sitemap.xml`; update these if you connect a custom domain (`fp-mont.hr`, etc.).
+8. The production domain is `https://fp-mont.hr/`; the `fp-mont.netlify.app` address 301-redirects to it. `index.html` includes absolute canonical/Open Graph URLs and `sitemap.xml`; update these if the domain ever changes.
 9. If you add analytics, another map provider, or external scripts, update the CSP in `netlify.toml` accordingly. The CSP currently allows self-hosted scripts/Leaflet, Esri map images, Google reCAPTCHA, and Netlify form posts.
 
 The free Netlify plan has monthly form-submission limits; check the current Netlify pricing for your expected volume.
@@ -61,7 +61,7 @@ The site is optimised for searches such as “krovopokrivački radovi Donji Miho
 
 - `index.html` contains a local `RoofingContractor` JSON-LD graph with the address, phone, geo coordinates, service areas, all six main services plus façade/painting/finishing, and the Trebam.hr profile.
 - A visible **Područje rada** section covers Donji Miholjac, Osijek, Valpovo and Našice, plus nearby places (Belišće, Slatina, Bizovac, Koška, Feričanci).
-- `sitemap.xml` is referenced from `robots.txt`. Submit it in **Google Search Console** and **Bing Webmaster Tools** after the site is live.
+- `sitemap.xml` is referenced from `robots.txt`. Submit `https://fp-mont.hr/sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools** after verifying the `fp-mont.hr` property.
 - If the domain changes, update the canonical URL, `og:url`, `og:image`, JSON-LD URLs, `sitemap.xml` and the `Sitemap:` line in `robots.txt`.
 - For local-pack visibility, create/claim a **Google Business Profile** for “FP-MONT j.d.o.o.” with the category **Roofing contractor**, the same NAP (name, address, phone), service areas Donji Miholjac, Osijek, Valpovo and Našice, all six services, opening hours and real project photos. Ask satisfied clients for Google reviews.
 - Keep the company name, address and phone identical on the website, Google Business Profile, Trebam.hr, Facebook/Instagram and any other directory.

@@ -2134,6 +2134,7 @@ body.menu-open .site-header {
 
 .inquiry-form {
   position: relative;
+  min-width: 0;
   padding: clamp(26px, 3.7vw, 44px);
   border: 1px solid var(--line);
   background:
@@ -2321,31 +2322,34 @@ body.menu-open .site-header {
   transition: color 0.3s ease;
 }
 .form-privacy-link:hover { color: var(--white); }
-.form-captcha {
-  display: flex;
-  justify-content: center;
+.form-captcha { margin-top: 18px; }
+.js .form-captcha {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
   min-height: 78px;
-  margin-top: 18px;
+  overflow: hidden;
 }
-.form-captcha > div { margin-inline: auto; }
+.js .form-captcha > div {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 304px;
+  transform: translateX(-50%) scale(1);
+  transform-origin: center top;
+}
+html:not(.js) .form-captcha iframe { max-width: 100%; }
 @media (max-width: 400px) {
-  .form-captcha {
-    transform: scale(0.94);
-    transform-origin: center top;
-    margin-bottom: -5px;
-  }
+  .js .form-captcha { min-height: 74px; }
+  .js .form-captcha > div { transform: translateX(-50%) scale(0.94); }
 }
 @media (max-width: 360px) {
-  .form-captcha {
-    transform: scale(0.88);
-    margin-bottom: -10px;
-  }
+  .js .form-captcha { min-height: 69px; }
+  .js .form-captcha > div { transform: translateX(-50%) scale(0.88); }
 }
 @media (max-width: 340px) {
-  .form-captcha {
-    transform: scale(0.78);
-    margin-bottom: -20px;
-  }
+  .js .form-captcha { min-height: 61px; }
+  .js .form-captcha > div { transform: translateX(-50%) scale(0.78); }
 }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 

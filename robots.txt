@@ -3,4 +3,4 @@ Allow: /
 Disallow: /hvala.html
 Disallow: /hvala
 
-Sitemap: https://fp-mont.netlify.app/sitemap.xml
+Sitemap: https://fp-mont.hr/sitemap.xml
