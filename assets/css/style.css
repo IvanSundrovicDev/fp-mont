@@ -2417,6 +2417,21 @@ html:not(.js) .form-captcha iframe { max-width: 100%; }
   line-height: 1.7;
   color: #918c83;
 }
+.footer-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  justify-self: start;
+  margin-top: 6px;
+}
+.footer-instagram svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
 .lang-switch-footer {
   margin-top: 16px;
   border-color: var(--line);

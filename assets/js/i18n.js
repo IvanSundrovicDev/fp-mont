@@ -171,6 +171,8 @@ window.FPMONT_I18N = {
 
     'footer.tagline': 'Krovovi i limarija koji traju.',
     'footer.review': '5,0 · Provjereni izvođač na Trebam.hr',
+    'footer.instagram': 'Instagram',
+    'footer.instagramAria': 'FP MONT na Instagramu',
     'footer.nav': 'Navigacija',
     'footer.services': 'Usluge',
     'footer.contact': 'Kontakt',
@@ -368,6 +370,8 @@ window.FPMONT_I18N = {
 
     'footer.tagline': 'Roofing and sheet metal that lasts.',
     'footer.review': '5.0 · Verified contractor on Trebam.hr',
+    'footer.instagram': 'Instagram',
+    'footer.instagramAria': 'FP MONT on Instagram',
     'footer.nav': 'Navigation',
     'footer.services': 'Services',
     'footer.contact': 'Contact',
@@ -565,6 +569,8 @@ window.FPMONT_I18N = {
 
     'footer.tagline': 'Dach und Spenglerei, die halten.',
     'footer.review': '5,0 · Geprüfter Fachbetrieb auf Trebam.hr',
+    'footer.instagram': 'Instagram',
+    'footer.instagramAria': 'FP MONT auf Instagram',
     'footer.nav': 'Navigation',
     'footer.services': 'Leistungen',
     'footer.contact': 'Kontakt',
