@@ -59,12 +59,13 @@ The free Netlify plan has monthly form-submission limits; check the current Netl
 
 The site is optimised for searches such as “krovopokrivački radovi Donji Miholjac”, “limarija Osijek”, “sanacija krova Valpovo” and “krovni prozori Našice”:
 
-- `index.html` contains a local `RoofingContractor` JSON-LD graph with the address, phone, geo coordinates, service areas, all six main services plus façade/painting/finishing, and the Trebam.hr profile.
+- `index.html` contains a local `RoofingContractor` JSON-LD graph with the address, phone, geo coordinates, service areas, all six main services plus façade/painting/finishing, and the Trebam.hr and Instagram profiles.
 - A visible **Područje rada** section covers Donji Miholjac, Osijek, Valpovo and Našice, plus nearby places (Belišće, Slatina, Bizovac, Koška, Feričanci).
 - `sitemap.xml` is referenced from `robots.txt`. Submit `https://fp-mont.hr/sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools** after verifying the `fp-mont.hr` property.
 - If the domain changes, update the canonical URL, `og:url`, `og:image`, JSON-LD URLs, `sitemap.xml` and the `Sitemap:` line in `robots.txt`.
 - For local-pack visibility, create/claim a **Google Business Profile** for “FP-MONT j.d.o.o.” with the category **Roofing contractor**, the same NAP (name, address, phone), service areas Donji Miholjac, Osijek, Valpovo and Našice, all six services, opening hours and real project photos. Ask satisfied clients for Google reviews.
-- Keep the company name, address and phone identical on the website, Google Business Profile, Trebam.hr, Facebook/Instagram and any other directory.
+- Keep the company name, address and phone identical on the website, Google Business Profile, Trebam.hr, Instagram and any other directory.
+- The Google site name comes from `WebSite.name` (`FP-MONT`) and `og:site_name`; the logo/favicon set is `/favicon.ico` plus 48–512 px PNGs. After changing these, use **Search Console → URL Inspection → Request indexing** for the homepage. Google can take days or weeks to refresh the site name and favicon in search results.
 
 ## Files
 

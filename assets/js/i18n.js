@@ -1,7 +1,7 @@
 /* FP MONT — translations (HR / EN / DE) */
 window.FPMONT_I18N = {
   hr: {
-    'meta.title': 'Krovopokrivački radovi | Donji Miholjac, Osijek, Valpovo, Našice',
+    'meta.title': 'Krovopokrivački radovi | Donji Miholjac, Osijek, Valpovo, Našice | FP-MONT',
     'meta.description': 'FP MONT — krovopokrivač i limar u Donjem Miholjcu, Osijeku, Valpovu i Našicama. Novi krovovi, sanacije, limarija, izolacija i krovni prozori. Zatražite ponudu.',
 
     'nav.about': 'O nama',
@@ -200,7 +200,7 @@ window.FPMONT_I18N = {
   },
 
   en: {
-    'meta.title': 'Roofing & Sheet Metal | Donji Miholjac, Osijek, Valpovo, Našice',
+    'meta.title': 'Roofing & Sheet Metal | Donji Miholjac, Osijek, Valpovo, Našice | FP-MONT',
     'meta.description': 'FP MONT — roofer and sheet metal specialist in Donji Miholjac, Osijek, Valpovo and Našice. New roofs, repairs, gutters, insulation and roof windows. Request a quote.',
 
     'nav.about': 'About us',
@@ -399,7 +399,7 @@ window.FPMONT_I18N = {
   },
 
   de: {
-    'meta.title': 'Dachdeckerei & Spenglerei | Donji Miholjac, Osijek, Valpovo, Našice',
+    'meta.title': 'Dachdeckerei & Spenglerei | Donji Miholjac, Osijek, Valpovo, Našice | FP-MONT',
     'meta.description': 'FP MONT — Dachdecker und Spengler in Donji Miholjac, Osijek, Valpovo und Našice. Neue Dächer, Sanierungen, Regenrinnen, Dämmung und Dachfenster. Angebot anfragen.',
 
     'nav.about': 'Über uns',
