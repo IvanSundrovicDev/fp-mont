@@ -1,25 +1,6 @@
 [build]
   publish = "."
 
-# Serve favicon assets directly on www, where Google may look for the SERP icon.
-[[redirects]]
-  from = "https://www.fp-mont.hr/favicon.ico"
-  to = "https://fp-mont.hr/favicon.ico"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "https://www.fp-mont.hr/assets/img/favicon-*"
-  to = "https://fp-mont.hr/assets/img/favicon-:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "https://www.fp-mont.hr/assets/img/apple-touch-icon.png"
-  to = "https://fp-mont.hr/assets/img/apple-touch-icon.png"
-  status = 200
-  force = true
-
 # Send the Netlify subdomain to the primary custom domain.
 [[redirects]]
   from = "http://fp-mont.netlify.app/*"
